@@ -40,9 +40,9 @@ class ReadHeadersMixin:
     def load_headers(
         fin: io.TextIOBase,
         read_row: int | None = None,
-        sort_type: bool | None = None,  # noqa: ARG004 - reserved for future use
+        sort_type: bool | None = None,
     ) -> tuple[list[str], list[dict[str, JsonType]]]:
-        headers: set[str] = set()
+        headers: dict[str, None] = {}
         datas: list[dict[str, JsonType]] = []
 
         # read
@@ -52,14 +52,15 @@ class ReadHeadersMixin:
         for line in fin:
             obj = json.loads(line)
             assert isinstance(obj, dict)
-            headers.update(obj.keys())
+            for key in obj:
+                headers[key] = None
             datas.append(obj)
 
             read_row -= 1
             if not read_row:
                 break
-        # TODO: add some sort_type here
-        headers_list = sorted(headers)
+        # Keep the historical sorted output for callers that omit sort_type.
+        headers_list = list(headers) if sort_type is False else sorted(headers)
 
         return (headers_list, datas)
 

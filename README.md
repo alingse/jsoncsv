@@ -118,6 +118,9 @@ cat raw.json | jsoncsv | jsoncsv -r > raw2.json
 
 mkexcel the expanded json (one layer)
 
+By default, `mkexcel` keeps columns in the order keys first appear across input rows.
+Use `--sort` to sort the column names alphabetically.
+
 ```bash
 mkexcel expand.json output.csv
 mkexcel -t xls expand.json > output.xls
